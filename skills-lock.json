@@ -1,0 +1,27 @@
+{
+  "skills": {
+    "angular-best-practices": {
+      "commit": "00a4cf931d73804619de50f776cf406a85a77844",
+      "computedHash": "7aa3c07a5ee3dd1499c9a2f2b8b899094ed035cd9001687730053810adc19315",
+      "ref": "main",
+      "skillPath": "skills/angular-best-practices/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "angular-developer": {
+      "commit": "4edf6dd25f233af0cab7685b37a5da03dcb379b2",
+      "computedHash": "900bf1e588493bff4fd75d385820906c48a5f18ef0b7e11e0b53d23f3ccc0a86",
+      "skillPath": "angular-developer/SKILL.md",
+      "source": "angular/skills",
+      "sourceType": "github"
+    },
+    "angular-new-app": {
+      "commit": "4edf6dd25f233af0cab7685b37a5da03dcb379b2",
+      "computedHash": "0be79572cc707eaf995feb4f3d767594765656edc5deda33b9afa5c7bb177d00",
+      "skillPath": "angular-new-app/SKILL.md",
+      "source": "angular/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
