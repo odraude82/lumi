@@ -1,0 +1,46 @@
+<svg
+  [attr.width]="tamanho()"
+  [attr.height]="tamanho()"
+  viewBox="0 0 200 200"
+  role="img"
+  aria-label="Lumi, uma lampadinha sorridente, acenando"
+>
+  <!-- brilho -->
+  <circle class="brilho" cx="100" cy="85" r="78" fill="#FFE66D" opacity="0.35" />
+  <!-- raios -->
+  <g stroke="#FFB703" stroke-width="7" stroke-linecap="round" class="raios">
+    <line x1="100" y1="6" x2="100" y2="20" />
+    <line x1="36" y1="30" x2="46" y2="40" />
+    <line x1="164" y1="30" x2="154" y2="40" />
+    <line x1="12" y1="88" x2="26" y2="88" />
+    <line x1="188" y1="88" x2="174" y2="88" />
+  </g>
+  <!-- base da lâmpada -->
+  <rect x="74" y="146" width="52" height="12" rx="5" fill="#8D99AE" />
+  <rect x="78" y="160" width="44" height="10" rx="5" fill="#6C757D" />
+  <rect x="88" y="172" width="24" height="10" rx="5" fill="#495057" />
+  <!-- corpo -->
+  <path
+    d="M100 28c-34 0-60 25-60 58 0 22 11 36 22 47 6 6 9 10 10 15h56c1-5 4-9 10-15 11-11 22-25 22-47 0-33-26-58-60-58z"
+    fill="#FFD23F"
+    stroke="#F4A100"
+    stroke-width="4"
+  />
+  <!-- reflexo -->
+  <path d="M66 70c2-14 12-24 24-28" stroke="#FFF6C2" stroke-width="8" stroke-linecap="round" fill="none" />
+  <!-- olhos -->
+  <ellipse class="olho" cx="82" cy="88" rx="8" ry="10" fill="#2B2D42" />
+  <ellipse class="olho" cx="118" cy="88" rx="8" ry="10" fill="#2B2D42" />
+  <circle cx="85" cy="84" r="3" fill="#fff" />
+  <circle cx="121" cy="84" r="3" fill="#fff" />
+  <!-- bochechas -->
+  <circle cx="68" cy="106" r="7" fill="#FF8FA3" opacity="0.7" />
+  <circle cx="132" cy="106" r="7" fill="#FF8FA3" opacity="0.7" />
+  <!-- sorriso -->
+  <path d="M84 108q16 16 32 0" stroke="#2B2D42" stroke-width="5" stroke-linecap="round" fill="none" />
+  <!-- braço acenando -->
+  <g class="braco">
+    <path d="M156 100q18-8 22-28" stroke="#F4A100" stroke-width="6" stroke-linecap="round" fill="none" />
+    <circle cx="178" cy="68" r="8" fill="#FFD23F" stroke="#F4A100" stroke-width="3" />
+  </g>
+</svg>
