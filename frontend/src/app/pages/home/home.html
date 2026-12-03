@@ -1,0 +1,23 @@
+<header class="topo">
+  <app-lumi [tamanho]="170" />
+  <div class="balao">
+    <h1>{{ saudacao }}! Eu sou o Lumi!</h1>
+    <p>Vamos descobrir juntos como está a energia no Brasil hoje?</p>
+  </div>
+</header>
+
+<main>
+  <nav class="areas" aria-label="Áreas do Lumi">
+    @for (area of areas; track area.slug) {
+      <a class="card" [routerLink]="['/', area.slug]" [style.--cor]="area.cor">
+        <span class="icone" aria-hidden="true">{{ area.icone }}</span>
+        <span class="titulo">{{ area.titulo }}</span>
+        <span class="descricao">{{ area.descricao }}</span>
+      </a>
+    }
+  </nav>
+</main>
+
+<footer>
+  Dados de energia: Operador Nacional do Sistema Elétrico (ONS) — dados.ons.org.br
+</footer>

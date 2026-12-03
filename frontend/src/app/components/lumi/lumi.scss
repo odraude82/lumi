@@ -1,0 +1,43 @@
+:host {
+  display: inline-block;
+}
+
+svg {
+  display: block;
+  animation: flutuar 3s ease-in-out infinite;
+}
+
+.braco {
+  transform-origin: 156px 100px;
+  animation: acenar 1.6s ease-in-out infinite;
+}
+
+.brilho {
+  animation: pulsar 3s ease-in-out infinite;
+  transform-origin: 100px 85px;
+}
+
+.olho {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: piscar 5s infinite;
+}
+
+@keyframes flutuar {
+  50% { transform: translateY(-8px); }
+}
+@keyframes acenar {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-18deg); }
+}
+@keyframes pulsar {
+  50% { transform: scale(1.06); opacity: 0.5; }
+}
+@keyframes piscar {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  svg, .braco, .brilho, .olho { animation: none; }
+}

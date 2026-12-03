@@ -1,0 +1,127 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 0;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 0 1.5rem;
+}
+
+.balao {
+  position: relative;
+  background: #fff;
+  border-radius: 28px;
+  padding: 1.25rem 1.5rem;
+  max-width: 460px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.08);
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 14px solid transparent;
+    border-right-color: #fff;
+    border-left: 0;
+  }
+
+  h1 {
+    margin: 0 0 0.4rem;
+    font-size: clamp(1.5rem, 4vw, 2.1rem);
+    color: #023047;
+  }
+
+  p {
+    margin: 0;
+    font-size: clamp(1.1rem, 2.8vw, 1.35rem);
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 640px) {
+  .balao::before {
+    left: 50%;
+    top: -14px;
+    transform: translateX(-50%);
+    border: 14px solid transparent;
+    border-bottom-color: #fff;
+    border-top: 0;
+  }
+  .balao { text-align: center; }
+}
+
+main {
+  flex: 1;
+}
+
+.areas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.4rem;
+  padding: 1.4rem 1rem;
+  min-height: 170px;
+  border-radius: 24px;
+  background: var(--cor);
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 0 rgba(0, 0, 0, 0.18);
+  }
+
+  &:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+  }
+
+  &:focus-visible {
+    outline: 4px solid #023047;
+    outline-offset: 3px;
+  }
+}
+
+.icone {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.titulo {
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+.descricao {
+  font-size: 1rem;
+  font-weight: 600;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #4a5a68;
+  padding: 2rem 0 1rem;
+}

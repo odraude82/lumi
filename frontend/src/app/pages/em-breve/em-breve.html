@@ -1,0 +1,9 @@
+<main [style.--cor]="info()?.cor ?? '#219EBC'">
+  <app-lumi [tamanho]="140" />
+  <h1>
+    <span aria-hidden="true">{{ info()?.icone }}</span>
+    {{ info()?.titulo ?? 'Ops!' }}
+  </h1>
+  <p>O Lumi ainda está preparando esta parte. Volte logo!</p>
+  <a routerLink="/" class="voltar">⬅ Voltar para o início</a>
+</main>
