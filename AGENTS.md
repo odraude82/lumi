@@ -32,6 +32,8 @@ npx ng lint           # ESLint (angular-eslint)
 npm run format        # formata com Prettier (format:check só verifica)
 ```
 
+O `npm install` instala um hook de pre-commit (Husky + lint-staged) que roda `eslint --fix` e `prettier --write` nos arquivos em stage e bloqueia o commit se sobrar erro. Para pular em casos excepcionais: `git commit --no-verify`.
+
 ## Deploy (Vercel)
 
 - O `vercel.json` na **raiz** instala e compila a partir de `frontend/` e publica `frontend/dist/frontend/browser` (o Angular gera a subpasta `browser/`).
