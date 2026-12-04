@@ -24,20 +24,41 @@ svg {
 }
 
 @keyframes flutuar {
-  50% { transform: translateY(-8px); }
+  50% {
+    transform: translateY(-8px);
+  }
 }
 @keyframes acenar {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-18deg); }
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-18deg);
+  }
 }
 @keyframes pulsar {
-  50% { transform: scale(1.06); opacity: 0.5; }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.5;
+  }
 }
 @keyframes piscar {
-  0%, 94%, 100% { transform: scaleY(1); }
-  97% { transform: scaleY(0.1); }
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  svg, .braco, .brilho, .olho { animation: none; }
+  svg,
+  .braco,
+  .brilho,
+  .olho {
+    animation: none;
+  }
 }
