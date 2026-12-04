@@ -28,6 +28,8 @@ cd frontend
 npm install
 npx ng serve          # http://localhost:4200
 npx ng build          # saída em frontend/dist/frontend/browser
+npx ng lint           # ESLint (angular-eslint)
+npm run format        # formata com Prettier (format:check só verifica)
 ```
 
 ## Deploy (Vercel)
