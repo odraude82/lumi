@@ -4,5 +4,10 @@
   "installCommand": "npm ci --prefix frontend",
   "buildCommand": "npm run build --prefix frontend",
   "outputDirectory": "frontend/dist/frontend/browser",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/:area(energia-de-hoje|aprenda-brincando|minhas-conquistas|explorando-o-brasil|curiosidades)",
+      "destination": "/index.html"
+    }
+  ]
 }

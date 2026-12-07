@@ -30,6 +30,7 @@ npx ng serve          # http://localhost:4200
 npx ng build          # saída em frontend/dist/frontend/browser
 npx ng lint           # ESLint (angular-eslint)
 npm run format        # formata com Prettier (format:check só verifica)
+npm run test:smoke    # build + Vitest: home e áreas dão 200, endereço inexistente dá 404
 ```
 
 O `npm install` instala um hook de pre-commit (Husky + lint-staged) que roda `eslint --fix` e `prettier --write` nos arquivos em stage e bloqueia o commit se sobrar erro. Para pular em casos excepcionais: `git commit --no-verify`.
@@ -37,7 +38,7 @@ O `npm install` instala um hook de pre-commit (Husky + lint-staged) que roda `es
 ## Deploy (Vercel)
 
 - O `vercel.json` na **raiz** instala e compila a partir de `frontend/` e publica `frontend/dist/frontend/browser` (o Angular gera a subpasta `browser/`).
-- O rewrite de SPA (`/(.*)` → `/index.html`) é necessário para que as rotas do Angular funcionem ao recarregar a página.
+- As rewrites de SPA mandam **só as rotas reais** (as áreas de `areas.ts`) para `/index.html`, para que funcionem ao recarregar a página. Qualquer outro endereço recebe 404 com `public/404.html`. Ao criar uma rota nova, incluí-la no `vercel.json` (o `test:smoke` acusa se faltar uma área).
 - O **Root Directory** nas configurações da Vercel deve ficar **vazio**. Se estiver como `frontend`, o `vercel.json` da raiz é ignorado e o site dá 404.
 - Todo merge na `main` gera um deploy automático.
 
