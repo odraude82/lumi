@@ -35,6 +35,18 @@ npm run test:smoke    # build + Vitest: home e áreas dão 200, endereço inexis
 
 O `npm install` instala um hook de pre-commit (Husky + lint-staged) que roda `eslint --fix` e `prettier --write` nos arquivos em stage e bloqueia o commit se sobrar erro. Para pular em casos excepcionais: `git commit --no-verify`.
 
+## Banco local (Docker)
+
+```bash
+cp .env.development.example .env.development   # só na primeira vez
+docker compose up -d      # PostgreSQL 19 em localhost:5432 (só 127.0.0.1)
+docker compose down       # para; os dados ficam no volume lumi-db-data
+docker compose down -v    # para e apaga os dados
+```
+
+- As credenciais ficam em `.env.development`, que **não** vai para o git (o modelo versionado é `.env.development.example`).
+- O volume é montado em `/var/lib/postgresql` (padrão do Postgres 18+), não em `/var/lib/postgresql/data`.
+
 ## Deploy (Vercel)
 
 - O `vercel.json` na **raiz** instala e compila a partir de `frontend/` e publica `frontend/dist/frontend/browser` (o Angular gera a subpasta `browser/`).
