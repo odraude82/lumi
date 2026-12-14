@@ -2,3 +2,6 @@
 .env
 .env.*
 !.env.*.example
+
+# Saída de build do backend
+backend/target/

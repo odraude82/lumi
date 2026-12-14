@@ -35,6 +35,22 @@ npm run test:smoke    # build + Vitest: home e áreas dão 200, endereço inexis
 
 O `npm install` instala um hook de pre-commit (Husky + lint-staged) que roda `eslint --fix` e `prettier --write` nos arquivos em stage e bloqueia o commit se sobrar erro. Para pular em casos excepcionais: `git commit --no-verify`.
 
+## Comandos do backend
+
+```bash
+cd backend
+./mvnw spring-boot:run    # http://localhost:8080 (lê ../.env.development; precisa do banco no Docker)
+./mvnw verify             # compila e roda os testes (precisa do Docker)
+```
+
+Rotas da API ficam sob `/api/v1/`. `GET /api/v1/status` devolve data e hora do servidor (UTC) e a versão, o máximo de conexões e as conexões abertas do PostgreSQL.
+
+### Testes E2E (regra obrigatória)
+
+- **Toda rota da API precisa de um teste E2E** que acessa o servidor e o banco **de verdade**: `@SpringBootTest(webEnvironment = RANDOM_PORT)` com requisição HTTP real (`RestClient`) e PostgreSQL real via Testcontainers (`@Import(BancoDeTeste.class)`, mesma imagem do `compose.yaml`).
+- Nada de mocks do banco, do servidor ou do controller (`MockMvc`, `@MockitoBean` etc.) nesses testes.
+- Nome do arquivo: `<Rota>E2ETest.java`, no mesmo pacote da rota. Uma rota nova sem teste E2E não deve ser mesclada.
+
 ## Banco local (Docker)
 
 ```bash

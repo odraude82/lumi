@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: lumi-backend
+  config:
+    # Lê as credenciais locais do .env.development na raiz do projeto, se existir.
+    import:
+      - optional:file:../.env.development[.properties]
+      - optional:file:.env.development[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/lumi}
+    username: ${DB_USERNAME:lumi}
+    password: ${DB_PASSWORD:}
