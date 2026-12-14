@@ -1,0 +1,4 @@
+# Variáveis de ambiente locais (há um modelo em .env.development.example)
+.env
+.env.*
+!.env.*.example
