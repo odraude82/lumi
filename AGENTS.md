@@ -28,7 +28,7 @@ cd frontend
 npm install
 npx ng serve          # http://localhost:4200
 npx ng build          # saída em frontend/dist/frontend/browser
-npx ng lint           # ESLint (angular-eslint)
+npx ng lint           # ESLint (angular-eslint + Vitest nos testes, inclusive smoke/)
 npm run format        # formata com Prettier (format:check só verifica)
 npm run test:smoke    # build + Vitest: home e áreas dão 200, endereço inexistente dá 404
 ```
